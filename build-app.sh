@@ -4,7 +4,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 project_root="$PWD"
-app_output="$project_root/.build/local/DogSC Dev.app"
+app_output="$project_root/.build/local/WaLe Editor.app"
 signing_identity="${DOGSC_SIGNING_IDENTITY:-}"
 
 if [[ -z "${DEVELOPER_DIR:-}" && -d /Applications/Xcode.app/Contents/Developer ]]; then
@@ -37,20 +37,20 @@ sparkle_source="$project_root/.build/artifacts/sparkle/Sparkle/Sparkle.xcframewo
 
 staging_dir="$(mktemp -d "${TMPDIR:-/tmp/}dogsc-build.XXXXXX")"
 trap 'rm -rf "$staging_dir"' EXIT
-app="$staging_dir/DogSC Dev.app"
+app="$staging_dir/WaLe Editor.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Frameworks" "$app/Contents/Resources"
 cp "$binary_dir/DogSC" "$app/Contents/MacOS/DogSC"
 cp "$binary_dir/dogsc-mcp" "$app/Contents/MacOS/dogsc-mcp"
 cp Resources/Info.plist "$app/Contents/Info.plist"
-/usr/libexec/PlistBuddy -c 'Set :CFBundleName DogSC Dev' "$app/Contents/Info.plist"
-/usr/libexec/PlistBuddy -c 'Set :CFBundleDisplayName DogSC Dev' "$app/Contents/Info.plist"
-/usr/libexec/PlistBuddy -c 'Set :CFBundleIdentifier cn.laogou.dogsc.dev' "$app/Contents/Info.plist"
+/usr/libexec/PlistBuddy -c 'Set :CFBundleName WaLe Editor' "$app/Contents/Info.plist"
+/usr/libexec/PlistBuddy -c 'Set :CFBundleDisplayName WaLe Editor' "$app/Contents/Info.plist"
+/usr/libexec/PlistBuddy -c 'Set :CFBundleIdentifier com.brbsq.wale-editor.dev' "$app/Contents/Info.plist"
 preview_version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Resources/Info.plist)"
 if [[ -f ".github/release-notes/v${preview_version}.md" ]]; then
   cp ".github/release-notes/v${preview_version}.md" "$app/Contents/Resources/UpdatePreview.md"
 fi
 cp Resources/AppIcon.icns "$app/Contents/Resources/"
-for resource in en.lproj zh-Hans.lproj Fonts Onboarding Support Agent; do
+for resource in en.lproj zh-Hans.lproj Fonts Onboarding Support Agent WaLe; do
   ditto "Resources/$resource" "$app/Contents/Resources/$resource"
   diff -qr "Resources/$resource" "$app/Contents/Resources/$resource"
 done

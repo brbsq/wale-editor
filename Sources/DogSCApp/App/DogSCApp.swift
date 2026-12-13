@@ -78,6 +78,11 @@ private struct DogSCSettingsScene: Scene {
                 .disabled(!guideAccess.isAvailable)
             }
             CommandGroup(after: .toolbar) {
+                Button("Quiz Track…") {
+                    if let url = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "WaLe") {
+                        NSWorkspace.shared.open(url)
+                    }
+                }
                 Button(appLocalized("显示 / 隐藏素材面板")) {
                     EditorMenuBridge.shared.toggleLibraryRequest.send()
                 }
